@@ -1,0 +1,33 @@
+LLMs do not formally predict a single token. Rather, LLMs predict probabilities for what the 
+next token could be, with each token in the LLM’s vocabulary getting a probability. Those 
+token probabilities are then sampled to determine what the next produced token will be. 
+Temperature, top-K, and top-P are the most common configuration settings that determine 
+how predicted token probabilities are processed to choose a single output token.
+Temperature
+
+[0.2,0.3...]
+
+how predicted token probabilities are processed to choose a single output token.
+Temperature
+Temperature controls the degree of randomness in token selection. Lower temperatures 
+are good for prompts that expect a more deterministic response, while higher temperatures 
+can lead to more diverse or unexpected results. A temperature of 0 (greedy decoding) is
+
+[0.4,-0.3...]
+
+Prompt Engineering
+February 2025
+10
+deterministic: the highest probability token is always selected (though note that if two tokens 
+have the same highest predicted probability, depending on how tiebreaking is implemented 
+you may not always get the same output with temperature 0).
+Temperatures close to the max tend to create more random output. And as temperature gets 
+higher and higher, all tokens become equally likely to be the next predicted token.
+
+[0.9,-0.2...]
+
+Explain what temparature means:
+[0.1,0.3...]
+
+Id | chunk_text | chunk_embedding 
+1  |  higer     |   [-0.2,0.4]
